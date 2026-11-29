@@ -1,0 +1,20 @@
+Checking ../monitoring/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: ../monitoring/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /vagrant/CA6/Part2/monitoring/prometheus/rules.yml
+  SUCCESS: 7 rules found
+
+Unit Testing:  rules.test.yml
+  SUCCESS
+
+Checking '../monitoring/alertmanager/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 2 receivers
+ - 0 templates
+
+critical
+warning

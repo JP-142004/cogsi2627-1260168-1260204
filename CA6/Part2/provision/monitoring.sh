@@ -42,6 +42,14 @@ fi
 install -d /etc/grafana/provisioning/datasources /etc/grafana/provisioning/dashboards
 install -m 0644 "$ROOT/monitoring/grafana/provisioning/datasources/prometheus.yml" /etc/grafana/provisioning/datasources/ca6.yml
 install -m 0644 "$ROOT/monitoring/grafana/provisioning/dashboards/ca6.yml" /etc/grafana/provisioning/dashboards/ca6.yml
+# O laboratório usa apenas Prometheus; impedir downloads automáticos de plugins
+# evita dependências não fixadas (incluindo Loki Drilldown incompatível).
+install -d /etc/systemd/system/grafana-server.service.d
+cat > /etc/systemd/system/grafana-server.service.d/ca6.conf <<'UNIT'
+[Service]
+Environment=GF_PLUGINS_PREINSTALL_DISABLED=true
+Environment=GF_PLUGINS_DISABLE_PLUGINS=grafana-lokiexplore-app
+UNIT
 ln -sfn "$ROOT/monitoring/prometheus/prometheus.yml" /etc/prometheus/prometheus.yml
 promtool check config /etc/prometheus/prometheus.yml
 promtool check rules "$ROOT/monitoring/prometheus/rules.yml"

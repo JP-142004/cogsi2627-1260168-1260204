@@ -13,8 +13,8 @@ function Save-State([string]$name) {
         targets = (Invoke-RestMethod 'http://localhost:9090/api/v1/targets').data
         rules = (Invoke-RestMethod 'http://localhost:9090/api/v1/rules').data
         alerts = (Invoke-RestMethod 'http://localhost:9090/api/v1/alerts').data
-        alertmanager = @(Invoke-RestMethod 'http://localhost:9093/api/v2/alerts')
-        groups = @(Invoke-RestMethod 'http://localhost:9093/api/v2/alerts/groups')
+        alertmanager = (Invoke-RestMethod 'http://localhost:9093/api/v2/alerts')
+        groups = (Invoke-RestMethod 'http://localhost:9093/api/v2/alerts/groups')
         cpu = @(Query 'instance:node_cpu_utilization:ratio')
         availability = @(Query 'up')
     }
@@ -26,7 +26,7 @@ function Wait-Alert([string]$name, [bool]$firing, [int]$timeout=480) {
     do {
         $alerts = (Invoke-RestMethod 'http://localhost:9090/api/v1/alerts').data.alerts
         $matches = @($alerts | Where-Object { $_.labels.alertname -eq $name -and $_.state -eq 'firing' })
-        $am = @(Invoke-RestMethod 'http://localhost:9093/api/v2/alerts')
+        $am = (Invoke-RestMethod 'http://localhost:9093/api/v2/alerts')
         $amMatches = @($am | Where-Object { $_.labels.alertname -eq $name })
         if ($firing -and $matches.Count -gt 0 -and $amMatches.Count -gt 0) { return }
         $pending = @($alerts | Where-Object { $_.labels.alertname -eq $name })
@@ -46,12 +46,16 @@ try {
     if (@((Invoke-RestMethod 'http://localhost:9090/api/v1/alerts').data.alerts).Count) { throw 'Existem alertas ativos antes do teste.' }
     Save-State '01-normal'
     try {
+        Vm 'app' 'sudo systemd-run --unit=ca6-bookstore-recovery --on-active=6m /bin/systemctl start bookstore'
         Vm 'app' 'sudo systemctl stop bookstore'
         Wait-Alert 'ServiceUnavailable' $true
         Save-State '02-bookstore-firing'
         # Mantém uma janela suficiente para investigar o dashboard.
         Start-Sleep -Seconds 30
-    } finally { Vm 'app' 'sudo systemctl start bookstore' }
+    } finally {
+        Vm 'app' 'sudo systemctl start bookstore'
+        Vm 'app' 'sudo systemctl stop ca6-bookstore-recovery.timer'
+    }
     Wait-Alert 'ServiceUnavailable' $false
     Save-State '03-bookstore-resolved'
     try {

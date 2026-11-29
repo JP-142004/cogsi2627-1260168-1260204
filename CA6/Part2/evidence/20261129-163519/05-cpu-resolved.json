@@ -1,0 +1,449 @@
+{
+  "timestamp": "2026-11-29T16:43:40.5854416Z",
+  "targets": {
+    "activeTargets": [
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.10:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "10s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "bookstore",
+          "role": "app",
+          "tier": "application"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.10:8080",
+          "job": "bookstore",
+          "role": "app",
+          "tier": "application"
+        },
+        "scrapePool": "bookstore",
+        "scrapeUrl": "http://192.168.56.10:8080/actuator/prometheus",
+        "globalUrl": "http://192.168.56.10:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:43:37.320940191Z",
+        "lastScrapeDuration": 0.01739517,
+        "health": "up",
+        "scrapeInterval": "10s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.40:9100",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "node",
+          "role": "monitoring",
+          "tier": "monitoring"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.40:9100",
+          "job": "node",
+          "role": "monitoring",
+          "tier": "monitoring"
+        },
+        "scrapePool": "node",
+        "scrapeUrl": "http://192.168.56.40:9100/metrics",
+        "globalUrl": "http://192.168.56.40:9100/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:43:42.948947123Z",
+        "lastScrapeDuration": 0.010299329,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.10:9100",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "node",
+          "role": "app",
+          "tier": "infrastructure"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.10:9100",
+          "job": "node",
+          "role": "app",
+          "tier": "infrastructure"
+        },
+        "scrapePool": "node",
+        "scrapeUrl": "http://192.168.56.10:9100/metrics",
+        "globalUrl": "http://192.168.56.10:9100/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:43:39.712098762Z",
+        "lastScrapeDuration": 0.01091515,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.20:9100",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "node",
+          "role": "proxy",
+          "tier": "infrastructure"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.20:9100",
+          "job": "node",
+          "role": "proxy",
+          "tier": "infrastructure"
+        },
+        "scrapePool": "node",
+        "scrapeUrl": "http://192.168.56.20:9100/metrics",
+        "globalUrl": "http://192.168.56.20:9100/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:43:31.564732369Z",
+        "lastScrapeDuration": 0.012459405,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.30:9100",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "node",
+          "role": "db",
+          "tier": "infrastructure"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.30:9100",
+          "job": "node",
+          "role": "db",
+          "tier": "infrastructure"
+        },
+        "scrapePool": "node",
+        "scrapeUrl": "http://192.168.56.30:9100/metrics",
+        "globalUrl": "http://192.168.56.30:9100/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:43:29.555940348Z",
+        "lastScrapeDuration": 0.011455994,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "localhost:9090",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "prometheus",
+          "role": "prometheus",
+          "tier": "monitoring"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "localhost:9090",
+          "job": "prometheus",
+          "role": "prometheus",
+          "tier": "monitoring"
+        },
+        "scrapePool": "prometheus",
+        "scrapeUrl": "http://localhost:9090/metrics",
+        "globalUrl": "http://cogsi-ca6-monitoring:9090/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:43:35.145572189Z",
+        "lastScrapeDuration": 0.00285986,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      }
+    ],
+    "droppedTargets": [],
+    "droppedTargetCounts": {
+      "bookstore": 0,
+      "node": 0,
+      "prometheus": 0
+    }
+  },
+  "rules": {
+    "groups": [
+      {
+        "name": "ca6-alerting",
+        "file": "/vagrant/CA6/Part2/monitoring/prometheus/rules.yml",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "ServiceUnavailable",
+            "query": "up == 0",
+            "duration": 60,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "description": "{{ $labels.instance }} não responde há pelo menos 1 minuto. Verificar serviço, rede e logs; comparar com o Node Exporter da mesma VM.",
+              "summary": "Target {{ $labels.job }} indisponível"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000211246,
+            "lastEvaluation": "2026-11-29T16:43:44.365113537Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "HighCPUUsage",
+            "query": "instance:node_cpu_utilization:ratio > 0.8",
+            "duration": 120,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "warning"
+            },
+            "annotations": {
+              "description": "{{ $labels.instance }} utiliza mais de 80% da CPU há 2 minutos. Investigar processos e comparar com throughput e latência.",
+              "summary": "CPU elevada em {{ $labels.role }}"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 3.2725E-05,
+            "lastEvaluation": "2026-11-29T16:43:44.365326581Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "BookstoreHighErrorRate",
+            "query": "instance:http_errors:ratio5m > 0.05 and on (env, job, instance) instance:http_requests:rate5m > 0.1",
+            "duration": 120,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "warning"
+            },
+            "annotations": {
+              "description": "Mais de 5% dos pedidos falham há 2 minutos, com tráfego superior a 0,1 pedidos/s. Verificar logs da aplicação e ligação à BD.",
+              "summary": "Erros HTTP 5xx na Bookstore"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 4.427E-05,
+            "lastEvaluation": "2026-11-29T16:43:44.365360156Z",
+            "type": "alerting"
+          }
+        ],
+        "interval": 15,
+        "limit": 0,
+        "evaluationTime": 0.00032635,
+        "lastEvaluation": "2026-11-29T16:43:44.365080242Z"
+      },
+      {
+        "name": "ca6-recording",
+        "file": "/vagrant/CA6/Part2/monitoring/prometheus/rules.yml",
+        "rules": [
+          {
+            "name": "service:up:ratio",
+            "query": "avg by (env, job) (up)",
+            "health": "ok",
+            "evaluationTime": 0.000391003,
+            "lastEvaluation": "2026-11-29T16:43:39.821904092Z",
+            "type": "recording"
+          },
+          {
+            "name": "instance:node_cpu_utilization:ratio",
+            "query": "1 - avg by (env, job, instance, role) (rate(node_cpu_seconds_total{mode=\"idle\"}[1m]))",
+            "health": "ok",
+            "evaluationTime": 0.000329573,
+            "lastEvaluation": "2026-11-29T16:43:39.822297474Z",
+            "type": "recording"
+          },
+          {
+            "name": "instance:http_requests:rate5m",
+            "query": "sum by (env, job, instance) (rate(http_server_requests_seconds_count{job=\"bookstore\",uri!~\"/actuator.*\"}[5m]))",
+            "health": "ok",
+            "evaluationTime": 0.00013054,
+            "lastEvaluation": "2026-11-29T16:43:39.822630957Z",
+            "type": "recording"
+          },
+          {
+            "name": "instance:http_errors:ratio5m",
+            "query": "(sum by (env, job, instance) (rate(http_server_requests_seconds_count{job=\"bookstore\",status=~\"5..\",uri!~\"/actuator.*\"}[5m])) or on (env, job, instance) (0 * instance:http_requests:rate5m)) / clamp_min(instance:http_requests:rate5m, 0.001)",
+            "health": "ok",
+            "evaluationTime": 0.000139298,
+            "lastEvaluation": "2026-11-29T16:43:39.822762856Z",
+            "type": "recording"
+          }
+        ],
+        "interval": 15,
+        "limit": 0,
+        "evaluationTime": 0.001026156,
+        "lastEvaluation": "2026-11-29T16:43:39.821877978Z"
+      }
+    ]
+  },
+  "alerts": {
+    "alerts": []
+  },
+  "alertmanager": [
+    []
+  ],
+  "groups": [
+    []
+  ],
+  "cpu": [
+    {
+      "metric": {
+        "__name__": "instance:node_cpu_utilization:ratio",
+        "env": "dev",
+        "instance": "192.168.56.10:9100",
+        "job": "node",
+        "role": "app"
+      },
+      "value": [
+        1795970634.093,
+        "0.014000000000000012"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "instance:node_cpu_utilization:ratio",
+        "env": "dev",
+        "instance": "192.168.56.40:9100",
+        "job": "node",
+        "role": "monitoring"
+      },
+      "value": [
+        1795970634.093,
+        "0.3170655821499213"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "instance:node_cpu_utilization:ratio",
+        "env": "dev",
+        "instance": "192.168.56.30:9100",
+        "job": "node",
+        "role": "db"
+      },
+      "value": [
+        1795970634.093,
+        "0.04111111111110921"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "instance:node_cpu_utilization:ratio",
+        "env": "dev",
+        "instance": "192.168.56.20:9100",
+        "job": "node",
+        "role": "proxy"
+      },
+      "value": [
+        1795970634.093,
+        "0.03253767168955657"
+      ]
+    }
+  ],
+  "availability": [
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.10:9100",
+        "job": "node",
+        "role": "app",
+        "tier": "infrastructure"
+      },
+      "value": [
+        1795970636.103,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.40:9100",
+        "job": "node",
+        "role": "monitoring",
+        "tier": "monitoring"
+      },
+      "value": [
+        1795970636.103,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.30:9100",
+        "job": "node",
+        "role": "db",
+        "tier": "infrastructure"
+      },
+      "value": [
+        1795970636.103,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.20:9100",
+        "job": "node",
+        "role": "proxy",
+        "tier": "infrastructure"
+      },
+      "value": [
+        1795970636.103,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.10:8080",
+        "job": "bookstore",
+        "role": "app",
+        "tier": "application"
+      },
+      "value": [
+        1795970636.103,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "localhost:9090",
+        "job": "prometheus",
+        "role": "prometheus",
+        "tier": "monitoring"
+      },
+      "value": [
+        1795970636.103,
+        "1"
+      ]
+    }
+  ]
+}
