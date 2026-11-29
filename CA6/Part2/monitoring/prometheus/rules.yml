@@ -1,0 +1,37 @@
+groups:
+  - name: ca6-recording
+    rules:
+      - record: service:up:ratio
+        expr: avg by (env, job) (up)
+      - record: instance:node_cpu_utilization:ratio
+        expr: 1 - avg by (env, job, instance, role) (rate(node_cpu_seconds_total{mode="idle"}[1m]))
+      - record: instance:http_requests:rate5m
+        expr: sum by (env, job, instance) (rate(http_server_requests_seconds_count{job="bookstore",uri!~"/actuator.*"}[5m]))
+      - record: instance:http_errors:ratio5m
+        expr: (sum by (env, job, instance) (rate(http_server_requests_seconds_count{job="bookstore",uri!~"/actuator.*",status=~"5.."}[5m])) or on (env, job, instance) (0 * instance:http_requests:rate5m)) / clamp_min(instance:http_requests:rate5m, 0.001)
+  - name: ca6-alerting
+    rules:
+      - alert: ServiceUnavailable
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Target {{ $labels.job }} indisponível'
+          description: '{{ $labels.instance }} não responde há pelo menos 1 minuto. Verificar serviço, rede e logs; comparar com o Node Exporter da mesma VM.'
+      - alert: HighCPUUsage
+        expr: instance:node_cpu_utilization:ratio > 0.80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'CPU elevada em {{ $labels.role }}'
+          description: '{{ $labels.instance }} utiliza mais de 80% da CPU há 2 minutos. Investigar processos e comparar com throughput e latência.'
+      - alert: BookstoreHighErrorRate
+        expr: instance:http_errors:ratio5m > 0.05 and on (env, job, instance) instance:http_requests:rate5m > 0.1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Erros HTTP 5xx na Bookstore'
+          description: 'Mais de 5% dos pedidos falham há 2 minutos, com tráfego superior a 0,1 pedidos/s. Verificar logs da aplicação e ligação à BD.'

@@ -1,0 +1,22 @@
+global:
+  resolve_timeout: 5m
+route:
+  receiver: warning
+  group_by: [alertname, env, job]
+  group_wait: 30s
+  group_interval: 1m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['severity="critical"']
+      receiver: critical
+      group_wait: 10s
+      group_interval: 30s
+      repeat_interval: 5m
+    - matchers: ['severity="warning"']
+      receiver: warning
+      group_wait: 30s
+      group_interval: 1m
+      repeat_interval: 30m
+receivers:
+  - name: critical
+  - name: warning
