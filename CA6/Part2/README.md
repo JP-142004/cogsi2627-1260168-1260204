@@ -132,6 +132,8 @@ As instruções acima são o procedimento reproduzível. Os resultados efetivame
 
 Execução real de 29/11/2026, com as quatro VMs criadas de raiz nesta máquina. `vagrant up` terminou com sucesso; os seis targets ficaram UP. [Validação](evidence/validation.txt): configuração Prometheus válida, 7 regras, testes unitários SUCCESS e rotas critical/warning confirmadas.
 
+O provisioning final foi repetido com sucesso, sem reinstalar versões já presentes. A [verificação final](evidence/final-health.json) confirmou os seis targets UP, nenhum alerta ativo e a base de dados do Grafana saudável. A geração de tráfego de leitura terminou com 422 pedidos GET concluídos.
+
 Os horários são UTC e correspondem ao início de cada snapshot. As chamadas às APIs dentro do mesmo snapshot são sequenciais, pelo que podem diferir alguns segundos.
 
 | Evidência | Hora UTC | Bookstore UP | CPU monitoring | Alerta Prometheus | Receiver Alertmanager |
@@ -155,7 +157,7 @@ A [verificação do navegador](evidence/dashboard-validation.txt) terminou sem e
 
 ## 8. Alternativa
 
-A [alternativa Zabbix](Alternative/README.md) compara monitorização, alertas e dashboards e inclui uma demonstração configurada por API. As limitações da demonstração são explicitadas separadamente dos requisitos da solução principal.
+A [alternativa Zabbix](Alternative/README.md) compara monitorização, alertas e dashboards e inclui uma demonstração instalada e validada: quatro hosts, 19 itens com dados, nove triggers e um dashboard configurados por API. As limitações da demonstração são explicitadas separadamente dos requisitos da solução principal.
 
 ## 9. Referências
 
@@ -164,4 +166,4 @@ A [alternativa Zabbix](Alternative/README.md) compara monitorização, alertas e
 - [Encaminhamento Alertmanager](https://prometheus.io/docs/alerting/latest/configuration/)
 - [Provisioning Grafana](https://grafana.com/docs/grafana/latest/administration/provisioning/)
 
-A autoavaliação individual mantém-se no [README geral do CA6](../README.md) e deve ser preenchida pelos membros do grupo. A tag `ca6-part2` só deve marcar a versão validada.
+A autoavaliação individual mantém-se no [README geral do CA6](../README.md) e deve ser preenchida pelos membros do grupo. A tag local `ca6-part2` identifica a versão validada. Os commits são incrementais e não foram enviados para o remoto nesta execução.

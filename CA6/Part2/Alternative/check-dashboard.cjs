@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+const fs=require('node:fs');
+const path=require('node:path');
+(async()=>{
+ const evidence=JSON.parse(fs.readFileSync(path.join(__dirname,'../evidence/zabbix-validation.json'),'utf8'));
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ const page=await browser.newPage({viewport:{width:1500,height:1600}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://192.168.56.40:8082');
+ await page.locator('#name').fill('Admin');
+ await page.locator('#password').fill(process.env.ZABBIX_PASSWORD || 'zabbix');
+ await page.getByRole('button',{name:'Sign in',exact:true}).click();
+ await page.waitForTimeout(1500);
+ await page.goto('http://192.168.56.40:8082/zabbix.php?action=dashboard.view&dashboardid='+evidence.dashboards[0].dashboardid);
+ await page.getByText('CA6 - Zabbix',{exact:true}).first().waitFor();
+ await page.waitForTimeout(5000);
+ const text=await page.locator('body').innerText();
+ await page.screenshot({path:path.join(__dirname,'../evidence/zabbix-dashboard.png'),fullPage:true});
+ console.log(JSON.stringify({errors,text},null,2));
+ await browser.close();
+ if(errors.length || text.includes('Invalid parameter')) process.exitCode=1;
+})().catch(e=>{console.error(e);process.exit(1)});
