@@ -1,6 +1,6 @@
 # CA6 – Parte 2: Alertas, Alertmanager e Grafana
 
-Continuação da [Parte 1](../Part1/README.md). Branch: `ca6-part2`.
+Continuação da [Parte 1](../Part1/README.md). Branch: `ca6-part2` · Tag: `ca6-part2` · [Issue #26](https://github.com/JP-142004/cogsi2627-1260168-1260204/issues/26).
 
 ## 1. Análise e desenho
 
@@ -166,4 +166,18 @@ A [alternativa Zabbix](Alternative/README.md) compara monitorização, alertas e
 - [Encaminhamento Alertmanager](https://prometheus.io/docs/alerting/latest/configuration/)
 - [Provisioning Grafana](https://grafana.com/docs/grafana/latest/administration/provisioning/)
 
-A autoavaliação individual mantém-se no [README geral do CA6](../README.md) e deve ser preenchida pelos membros do grupo. A tag local `ca6-part2` identifica a versão validada. Os commits são incrementais e não foram enviados para o remoto nesta execução.
+A autoavaliação individual está preenchida no [README geral do CA6](../README.md): 50% para Luiz Afonso e 50% para João Paulo. A branch e a tag `ca6-part2` identificam a entrega validada no GitHub. O Pull Request para `main` fica pendente de abertura e revisão.
+
+
+## 10. Roteiro de apresentação
+
+1. Explicar a topologia das quatro VMs e a separação da aplicação e da monitorização.
+2. Mostrar os seis targets UP no Prometheus e as labels `env`, `job`, `instance`, `role` e `tier`.
+3. Mostrar `service:up:ratio` e `instance:http_requests:rate5m`: explicar agregação, cálculo de taxas antes da soma e reutilização das métricas.
+4. Mostrar os três alertas, justificando severidade, limiar e duração `for`. Distinguir pending de firing.
+5. Explicar as rotas critical/warning do Alertmanager e mostrar nas evidências o receiver escolhido; não houve envio de e-mail/Slack.
+6. No Grafana, começar por All e filtrar `dev / bookstore / 192.168.56.10:8080`. Comparar depois com o Node Exporter da mesma VM.
+7. Percorrer os cinco snapshots das experiências: normal → Bookstore indisponível → recuperação → CPU elevada → recuperação. As capturas e timestamps permitem demonstrar o percurso sem repetir a falha ao vivo.
+8. Mostrar os quatro hosts e o dashboard Zabbix, explicar a recolha direta dos exporters e distinguir a cobertura demonstrada das limitações documentadas.
+
+Para uma demonstração ao vivo, seguir a secção de instalação antes da apresentação. O script de experiências provoca falhas reais e deve ser executado apenas no ambiente de laboratório preparado para esse efeito. As evidências versionadas correspondem à execução de 29/11/2026.
