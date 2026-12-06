@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: CA6
+    orgId: 1
+    folder: CA6
+    type: file
+    disableDeletion: false
+    allowUiUpdates: false
+    updateIntervalSeconds: 15
+    options:
+      path: /vagrant/CA6/Part2/monitoring/grafana/dashboards

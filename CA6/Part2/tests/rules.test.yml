@@ -1,0 +1,107 @@
+rule_files:
+- ../monitoring/prometheus/rules.yml
+evaluation_interval: 15s
+tests:
+- name: 'Disponibilidade: normal, pending, firing e recuperação'
+  interval: 15s
+  input_series:
+  - series: up{env="test",job="bookstore",instance="app:8080"}
+    values: 1x4 0x8 1x4
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: ServiceUnavailable
+    exp_alerts: []
+  - eval_time: 2m
+    alertname: ServiceUnavailable
+    exp_alerts: []
+  - eval_time: 2m15s
+    alertname: ServiceUnavailable
+    exp_alerts:
+    - exp_labels:
+        env: test
+        job: bookstore
+        instance: app:8080
+        severity: critical
+      exp_annotations:
+        summary: Target bookstore indisponível
+        description: app:8080 não responde há pelo menos 1 minuto. Verificar serviço,
+          rede e logs; comparar com o Node Exporter da mesma VM.
+  - eval_time: 3m30s
+    alertname: ServiceUnavailable
+    exp_alerts: []
+  promql_expr_test:
+  - expr: service:up:ratio
+    eval_time: 2m
+    exp_samples:
+    - labels: service:up:ratio{env="test",job="bookstore"}
+      value: 0
+- name: 'CPU: cálculo da taxa, duração e recuperação'
+  interval: 15s
+  input_series:
+  - series: node_cpu_seconds_total{env="test",job="node",instance="host:9100",role="monitoring",mode="idle",cpu="0"}
+    values: 0+15x8 120+0x20 120+15x20
+  alert_rule_test:
+  - eval_time: 2m
+    alertname: HighCPUUsage
+    exp_alerts: []
+  - eval_time: 6m
+    alertname: HighCPUUsage
+    exp_alerts:
+    - exp_labels:
+        env: test
+        job: node
+        instance: host:9100
+        role: monitoring
+        severity: warning
+      exp_annotations:
+        summary: CPU elevada em monitoring
+        description: host:9100 utiliza mais de 80% da CPU há 2 minutos. Investigar
+          processos e comparar com throughput e latência.
+  - eval_time: 10m
+    alertname: HighCPUUsage
+    exp_alerts: []
+- name: 'HTTP: 10% de erros com tráfego dispara warning'
+  interval: 15s
+  input_series:
+  - series: http_server_requests_seconds_count{env="test",job="bookstore",instance="app:8080",uri="/books",status="200"}
+    values: 0+135x30
+  - series: http_server_requests_seconds_count{env="test",job="bookstore",instance="app:8080",uri="/books",status="500"}
+    values: 0+15x30
+  alert_rule_test:
+  - eval_time: 6m
+    alertname: BookstoreHighErrorRate
+    exp_alerts:
+    - exp_labels:
+        env: test
+        job: bookstore
+        instance: app:8080
+        severity: warning
+      exp_annotations:
+        summary: Erros HTTP 5xx na Bookstore
+        description: Mais de 5% dos pedidos falham há 2 minutos, com tráfego superior
+          a 0,1 pedidos/s. Verificar logs da aplicação e ligação à BD.
+  promql_expr_test:
+  - expr: instance:http_requests:rate5m
+    eval_time: 6m
+    exp_samples:
+    - labels: instance:http_requests:rate5m{env="test",job="bookstore",instance="app:8080"}
+      value: 10
+- name: 'HTTP: sem 5xx, sem tráfego e baixo volume não disparam'
+  interval: 15s
+  input_series:
+  - series: http_server_requests_seconds_count{env="test",job="bookstore",instance="normal:8080",uri="/books",status="200"}
+    values: 0+150x30
+  - series: http_server_requests_seconds_count{env="test",job="bookstore",instance="idle:8080",uri="/books",status="200"}
+    values: '0x30'
+  - series: http_server_requests_seconds_count{env="test",job="bookstore",instance="quiet:8080",uri="/books",status="500"}
+    values: 0+1x30
+  alert_rule_test:
+  - eval_time: 6m
+    alertname: BookstoreHighErrorRate
+    exp_alerts: []
+  promql_expr_test:
+  - expr: instance:http_errors:ratio5m{instance="normal:8080"}
+    eval_time: 6m
+    exp_samples:
+    - labels: instance:http_errors:ratio5m{env="test",job="bookstore",instance="normal:8080"}
+      value: 0

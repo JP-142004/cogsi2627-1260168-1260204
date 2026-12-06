@@ -1,0 +1,312 @@
+{
+  "timestamp": "2026-11-29T17:09:18.427241+00:00",
+  "hosts": [
+    {
+      "hostid": "10659",
+      "host": "CA6-proxy"
+    },
+    {
+      "hostid": "10660",
+      "host": "CA6-db"
+    },
+    {
+      "hostid": "10661",
+      "host": "CA6-monitoring"
+    },
+    {
+      "hostid": "10658",
+      "host": "CA6-app"
+    }
+  ],
+  "items": [
+    {
+      "itemid": "49103",
+      "hostid": "10658",
+      "name": "CPU0: fração idle",
+      "key_": "cpu.idle.rate",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972145",
+      "lastvalue": "0.9819283662309042"
+    },
+    {
+      "itemid": "49110",
+      "hostid": "10659",
+      "name": "CPU0: fração idle",
+      "key_": "cpu.idle.rate",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972152",
+      "lastvalue": "0.9685802268860649"
+    },
+    {
+      "itemid": "49111",
+      "hostid": "10660",
+      "name": "Node Exporter: recolha direta",
+      "key_": "node.raw",
+      "value_type": "4",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972156",
+      "lastvalue": "[texto de métricas recolhido; omitido nesta evidência]"
+    },
+    {
+      "itemid": "49114",
+      "hostid": "10660",
+      "name": "CPU0: fração idle",
+      "key_": "cpu.idle.rate",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972156",
+      "lastvalue": "0.9614990185878215"
+    },
+    {
+      "itemid": "49115",
+      "hostid": "10661",
+      "name": "Node Exporter: recolha direta",
+      "key_": "node.raw",
+      "value_type": "4",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972145",
+      "lastvalue": "[texto de métricas recolhido; omitido nesta evidência]"
+    },
+    {
+      "itemid": "49118",
+      "hostid": "10661",
+      "name": "CPU0: fração idle",
+      "key_": "cpu.idle.rate",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972145",
+      "lastvalue": "0.9392302789834266"
+    },
+    {
+      "itemid": "49101",
+      "hostid": "10658",
+      "name": "Memória disponível",
+      "key_": "memory.available",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972145",
+      "lastvalue": "1372495872"
+    },
+    {
+      "itemid": "49102",
+      "hostid": "10658",
+      "name": "Memória total",
+      "key_": "memory.total",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972145",
+      "lastvalue": "2059034624"
+    },
+    {
+      "itemid": "49108",
+      "hostid": "10659",
+      "name": "Memória disponível",
+      "key_": "memory.available",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972152",
+      "lastvalue": "309059584"
+    },
+    {
+      "itemid": "49109",
+      "hostid": "10659",
+      "name": "Memória total",
+      "key_": "memory.total",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972152",
+      "lastvalue": "476217344"
+    },
+    {
+      "itemid": "49112",
+      "hostid": "10660",
+      "name": "Memória disponível",
+      "key_": "memory.available",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972156",
+      "lastvalue": "617799680"
+    },
+    {
+      "itemid": "49113",
+      "hostid": "10660",
+      "name": "Memória total",
+      "key_": "memory.total",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972156",
+      "lastvalue": "1003909120"
+    },
+    {
+      "itemid": "49116",
+      "hostid": "10661",
+      "name": "Memória disponível",
+      "key_": "memory.available",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972145",
+      "lastvalue": "1124585472"
+    },
+    {
+      "itemid": "49117",
+      "hostid": "10661",
+      "name": "Memória total",
+      "key_": "memory.total",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972145",
+      "lastvalue": "2059304960"
+    },
+    {
+      "itemid": "49104",
+      "hostid": "10658",
+      "name": "Bookstore: métricas diretas",
+      "key_": "bookstore.raw",
+      "value_type": "4",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972149",
+      "lastvalue": "[texto de métricas recolhido; omitido nesta evidência]"
+    },
+    {
+      "itemid": "49105",
+      "hostid": "10658",
+      "name": "Livros armazenados",
+      "key_": "books.stored",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972149",
+      "lastvalue": "4"
+    },
+    {
+      "itemid": "49106",
+      "hostid": "10658",
+      "name": "Livros adicionados/s",
+      "key_": "books.added.rate",
+      "value_type": "0",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972149",
+      "lastvalue": "0"
+    },
+    {
+      "itemid": "49107",
+      "hostid": "10659",
+      "name": "Node Exporter: recolha direta",
+      "key_": "node.raw",
+      "value_type": "4",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972152",
+      "lastvalue": "[texto de métricas recolhido; omitido nesta evidência]"
+    },
+    {
+      "itemid": "49100",
+      "hostid": "10658",
+      "name": "Node Exporter: recolha direta",
+      "key_": "node.raw",
+      "value_type": "4",
+      "state": "0",
+      "error": "",
+      "lastclock": "1795972145",
+      "lastvalue": "[texto de métricas recolhido; omitido nesta evidência]"
+    }
+  ],
+  "triggers": [
+    {
+      "triggerid": "24448",
+      "description": "CA6-app: sem métricas de infraestrutura",
+      "priority": "4",
+      "value": "0",
+      "state": "0",
+      "error": ""
+    },
+    {
+      "triggerid": "24449",
+      "description": "CA6-app: CPU0 elevada",
+      "priority": "2",
+      "value": "0",
+      "state": "0",
+      "error": ""
+    },
+    {
+      "triggerid": "24450",
+      "description": "Bookstore indisponível",
+      "priority": "4",
+      "value": "0",
+      "state": "0",
+      "error": ""
+    },
+    {
+      "triggerid": "24451",
+      "description": "CA6-proxy: sem métricas de infraestrutura",
+      "priority": "4",
+      "value": "0",
+      "state": "0",
+      "error": ""
+    },
+    {
+      "triggerid": "24452",
+      "description": "CA6-proxy: CPU0 elevada",
+      "priority": "2",
+      "value": "0",
+      "state": "0",
+      "error": ""
+    },
+    {
+      "triggerid": "24453",
+      "description": "CA6-db: sem métricas de infraestrutura",
+      "priority": "4",
+      "value": "0",
+      "state": "0",
+      "error": ""
+    },
+    {
+      "triggerid": "24454",
+      "description": "CA6-db: CPU0 elevada",
+      "priority": "2",
+      "value": "0",
+      "state": "0",
+      "error": ""
+    },
+    {
+      "triggerid": "24455",
+      "description": "CA6-monitoring: sem métricas de infraestrutura",
+      "priority": "4",
+      "value": "0",
+      "state": "0",
+      "error": ""
+    },
+    {
+      "triggerid": "24456",
+      "description": "CA6-monitoring: CPU0 elevada",
+      "priority": "2",
+      "value": "0",
+      "state": "0",
+      "error": ""
+    }
+  ],
+  "dashboards": [
+    {
+      "dashboardid": "381",
+      "name": "CA6 - Zabbix"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+services:
+  database:
+    image: postgres:16.8-alpine
+    environment:
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${ZABBIX_DB_PASSWORD:?Defina ZABBIX_DB_PASSWORD}
+      POSTGRES_DB: zabbix
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U zabbix]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0.10
+    environment:
+      DB_SERVER_HOST: database
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${ZABBIX_DB_PASSWORD:?Defina ZABBIX_DB_PASSWORD}
+      POSTGRES_DB: zabbix
+    depends_on:
+      database: {condition: service_healthy}
+  web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0.10
+    environment:
+      DB_SERVER_HOST: database
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${ZABBIX_DB_PASSWORD:?Defina ZABBIX_DB_PASSWORD}
+      POSTGRES_DB: zabbix
+      ZBX_SERVER_HOST: server
+      PHP_TZ: Europe/Lisbon
+    ports: ['8082:8080']
+    depends_on: [server]
+volumes:
+  database:

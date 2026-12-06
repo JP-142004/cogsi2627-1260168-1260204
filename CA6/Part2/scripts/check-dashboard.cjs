@@ -1,0 +1,32 @@
+// Verificação visual local; requer Playwright e Microsoft Edge.
+const { chromium } = require('playwright');
+const path = require('node:path');
+(async () => {
+  const browser = await chromium.launch({channel: 'msedge', headless: true});
+  const context = await browser.newContext({viewport:{width:1600,height:2300}});
+  const page = await context.newPage();
+  const errors=[];
+  const range='from='+encodeURIComponent(process.env.DASHBOARD_FROM || 'now-30m')+'&to='+encodeURIComponent(process.env.DASHBOARD_TO || 'now');
+  page.on('pageerror', e=>errors.push(e.message));
+  await page.goto('http://localhost:3000/login');
+  await page.getByPlaceholder('email or username').fill('admin');
+  await page.getByPlaceholder('password', {exact:true}).fill(process.env.GRAFANA_PASSWORD || 'admin');
+  await page.getByRole('button',{name:'Log in',exact:true}).click();
+  await page.waitForTimeout(2000);
+  if(await page.getByRole('button',{name:'Skip',exact:true}).count()) await page.getByRole('button',{name:'Skip',exact:true}).click();
+  await page.goto('http://localhost:3000/d/ca6-bookstore?'+range);
+  await page.getByText('Disponibilidade por serviço',{exact:true}).waitFor();
+  await page.waitForTimeout(5000);
+  await page.screenshot({path:path.join(__dirname,'../evidence/grafana-overview.png'),fullPage:true});
+  await page.getByText('Livros armazenados',{exact:true}).waitFor();
+  console.log(JSON.stringify({url:page.url(),errors,text:(await page.locator('body').innerText()).slice(0,9000)},null,2));
+  if(errors.length) throw new Error('Erros JavaScript no dashboard: '+errors.join('; '));
+  await page.goto('http://localhost:3000/d/ca6-bookstore?'+range+'&var-env=dev&var-job=bookstore&var-instance=192.168.56.10:8080');
+  await page.getByText('Livros armazenados',{exact:true}).waitFor();
+  await page.waitForTimeout(4000);
+  const selected=await page.locator('body').innerText();
+  if(!selected.includes('192.168.56.10:8080') || selected.includes('node 192.168.56.30:9100')) throw new Error('Filtro de instância incorreto');
+  await page.screenshot({path:path.join(__dirname,'../evidence/grafana-bookstore.png'),fullPage:true});
+  console.log('Drill-down dev/bookstore/192.168.56.10:8080: OK');
+  await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

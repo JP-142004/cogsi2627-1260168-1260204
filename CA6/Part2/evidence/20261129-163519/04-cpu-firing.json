@@ -1,0 +1,559 @@
+{
+  "timestamp": "2026-11-29T16:42:03.9992062Z",
+  "targets": {
+    "activeTargets": [
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.10:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "10s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "bookstore",
+          "role": "app",
+          "tier": "application"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.10:8080",
+          "job": "bookstore",
+          "role": "app",
+          "tier": "application"
+        },
+        "scrapePool": "bookstore",
+        "scrapeUrl": "http://192.168.56.10:8080/actuator/prometheus",
+        "globalUrl": "http://192.168.56.10:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:42:07.325130693Z",
+        "lastScrapeDuration": 0.019079838,
+        "health": "up",
+        "scrapeInterval": "10s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.10:9100",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "node",
+          "role": "app",
+          "tier": "infrastructure"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.10:9100",
+          "job": "node",
+          "role": "app",
+          "tier": "infrastructure"
+        },
+        "scrapePool": "node",
+        "scrapeUrl": "http://192.168.56.10:9100/metrics",
+        "globalUrl": "http://192.168.56.10:9100/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:41:54.715841217Z",
+        "lastScrapeDuration": 0.009820866,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.20:9100",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "node",
+          "role": "proxy",
+          "tier": "infrastructure"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.20:9100",
+          "job": "node",
+          "role": "proxy",
+          "tier": "infrastructure"
+        },
+        "scrapePool": "node",
+        "scrapeUrl": "http://192.168.56.20:9100/metrics",
+        "globalUrl": "http://192.168.56.20:9100/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:42:01.567418652Z",
+        "lastScrapeDuration": 0.015177214,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.30:9100",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "node",
+          "role": "db",
+          "tier": "infrastructure"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.30:9100",
+          "job": "node",
+          "role": "db",
+          "tier": "infrastructure"
+        },
+        "scrapePool": "node",
+        "scrapeUrl": "http://192.168.56.30:9100/metrics",
+        "globalUrl": "http://192.168.56.30:9100/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:41:59.564701629Z",
+        "lastScrapeDuration": 0.012423021,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "192.168.56.40:9100",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "node",
+          "role": "monitoring",
+          "tier": "monitoring"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "192.168.56.40:9100",
+          "job": "node",
+          "role": "monitoring",
+          "tier": "monitoring"
+        },
+        "scrapePool": "node",
+        "scrapeUrl": "http://192.168.56.40:9100/metrics",
+        "globalUrl": "http://192.168.56.40:9100/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:41:57.952970922Z",
+        "lastScrapeDuration": 0.024665346,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "localhost:9090",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "15s",
+          "__scrape_timeout__": "10s",
+          "env": "dev",
+          "job": "prometheus",
+          "role": "prometheus",
+          "tier": "monitoring"
+        },
+        "labels": {
+          "env": "dev",
+          "instance": "localhost:9090",
+          "job": "prometheus",
+          "role": "prometheus",
+          "tier": "monitoring"
+        },
+        "scrapePool": "prometheus",
+        "scrapeUrl": "http://localhost:9090/metrics",
+        "globalUrl": "http://cogsi-ca6-monitoring:9090/metrics",
+        "lastError": "",
+        "lastScrape": "2026-11-29T16:42:05.145572189Z",
+        "lastScrapeDuration": 0.003638684,
+        "health": "up",
+        "scrapeInterval": "15s",
+        "scrapeTimeout": "10s"
+      }
+    ],
+    "droppedTargets": [],
+    "droppedTargetCounts": {
+      "bookstore": 0,
+      "node": 0,
+      "prometheus": 0
+    }
+  },
+  "rules": {
+    "groups": [
+      {
+        "name": "ca6-alerting",
+        "file": "/vagrant/CA6/Part2/monitoring/prometheus/rules.yml",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "ServiceUnavailable",
+            "query": "up == 0",
+            "duration": 60,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "critical"
+            },
+            "annotations": {
+              "description": "{{ $labels.instance }} não responde há pelo menos 1 minuto. Verificar serviço, rede e logs; comparar com o Node Exporter da mesma VM.",
+              "summary": "Target {{ $labels.job }} indisponível"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.000192737,
+            "lastEvaluation": "2026-11-29T16:41:59.366828214Z",
+            "type": "alerting"
+          },
+          {
+            "state": "firing",
+            "name": "HighCPUUsage",
+            "query": "instance:node_cpu_utilization:ratio > 0.8",
+            "duration": 120,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "warning"
+            },
+            "annotations": {
+              "description": "{{ $labels.instance }} utiliza mais de 80% da CPU há 2 minutos. Investigar processos e comparar com throughput e latência.",
+              "summary": "CPU elevada em {{ $labels.role }}"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "HighCPUUsage",
+                  "env": "dev",
+                  "instance": "192.168.56.40:9100",
+                  "job": "node",
+                  "role": "monitoring",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "description": "192.168.56.40:9100 utiliza mais de 80% da CPU há 2 minutos. Investigar processos e comparar com throughput e latência.",
+                  "summary": "CPU elevada em monitoring"
+                },
+                "state": "firing",
+                "activeAt": "2026-11-29T16:39:59.362807783Z",
+                "value": "1e+00"
+              }
+            ],
+            "health": "ok",
+            "evaluationTime": 0.000214303,
+            "lastEvaluation": "2026-11-29T16:41:59.367023101Z",
+            "type": "alerting"
+          },
+          {
+            "state": "inactive",
+            "name": "BookstoreHighErrorRate",
+            "query": "instance:http_errors:ratio5m > 0.05 and on (env, job, instance) instance:http_requests:rate5m > 0.1",
+            "duration": 120,
+            "keepFiringFor": 0,
+            "labels": {
+              "severity": "warning"
+            },
+            "annotations": {
+              "description": "Mais de 5% dos pedidos falham há 2 minutos, com tráfego superior a 0,1 pedidos/s. Verificar logs da aplicação e ligação à BD.",
+              "summary": "Erros HTTP 5xx na Bookstore"
+            },
+            "alerts": [],
+            "health": "ok",
+            "evaluationTime": 0.00035108,
+            "lastEvaluation": "2026-11-29T16:41:59.367238815Z",
+            "type": "alerting"
+          }
+        ],
+        "interval": 15,
+        "limit": 0,
+        "evaluationTime": 0.000781647,
+        "lastEvaluation": "2026-11-29T16:41:59.366813432Z"
+      },
+      {
+        "name": "ca6-recording",
+        "file": "/vagrant/CA6/Part2/monitoring/prometheus/rules.yml",
+        "rules": [
+          {
+            "name": "service:up:ratio",
+            "query": "avg by (env, job) (up)",
+            "health": "ok",
+            "evaluationTime": 0.000221697,
+            "lastEvaluation": "2026-11-29T16:41:54.82189622Z",
+            "type": "recording"
+          },
+          {
+            "name": "instance:node_cpu_utilization:ratio",
+            "query": "1 - avg by (env, job, instance, role) (rate(node_cpu_seconds_total{mode=\"idle\"}[1m]))",
+            "health": "ok",
+            "evaluationTime": 9.5723E-05,
+            "lastEvaluation": "2026-11-29T16:41:54.822119563Z",
+            "type": "recording"
+          },
+          {
+            "name": "instance:http_requests:rate5m",
+            "query": "sum by (env, job, instance) (rate(http_server_requests_seconds_count{job=\"bookstore\",uri!~\"/actuator.*\"}[5m]))",
+            "health": "ok",
+            "evaluationTime": 7.5365E-05,
+            "lastEvaluation": "2026-11-29T16:41:54.822217541Z",
+            "type": "recording"
+          },
+          {
+            "name": "instance:http_errors:ratio5m",
+            "query": "(sum by (env, job, instance) (rate(http_server_requests_seconds_count{job=\"bookstore\",status=~\"5..\",uri!~\"/actuator.*\"}[5m])) or on (env, job, instance) (0 * instance:http_requests:rate5m)) / clamp_min(instance:http_requests:rate5m, 0.001)",
+            "health": "ok",
+            "evaluationTime": 9.4421E-05,
+            "lastEvaluation": "2026-11-29T16:41:54.822293898Z",
+            "type": "recording"
+          }
+        ],
+        "interval": 15,
+        "limit": 0,
+        "evaluationTime": 0.000510198,
+        "lastEvaluation": "2026-11-29T16:41:54.821880217Z"
+      }
+    ]
+  },
+  "alerts": {
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "HighCPUUsage",
+          "env": "dev",
+          "instance": "192.168.56.40:9100",
+          "job": "node",
+          "role": "monitoring",
+          "severity": "warning"
+        },
+        "annotations": {
+          "description": "192.168.56.40:9100 utiliza mais de 80% da CPU há 2 minutos. Investigar processos e comparar com throughput e latência.",
+          "summary": "CPU elevada em monitoring"
+        },
+        "state": "firing",
+        "activeAt": "2026-11-29T16:39:59.362807783Z",
+        "value": "1e+00"
+      }
+    ]
+  },
+  "alertmanager": [
+    [
+      {
+        "annotations": {
+          "description": "192.168.56.40:9100 utiliza mais de 80% da CPU há 2 minutos. Investigar processos e comparar com throughput e latência.",
+          "summary": "CPU elevada em monitoring"
+        },
+        "endsAt": "2026-11-29T16:45:59.362Z",
+        "fingerprint": "fea46cc81b7f339e",
+        "receivers": [
+          {
+            "name": "warning"
+          }
+        ],
+        "startsAt": "2026-11-29T16:41:59.362Z",
+        "status": {
+          "inhibitedBy": [],
+          "mutedBy": [],
+          "silencedBy": [],
+          "state": "active"
+        },
+        "updatedAt": "2026-11-29T16:41:59.368Z",
+        "generatorURL": "http://cogsi-ca6-monitoring:9090/graph?g0.expr=instance%3Anode_cpu_utilization%3Aratio+%3E+0.8&g0.tab=1",
+        "labels": {
+          "alertname": "HighCPUUsage",
+          "env": "dev",
+          "instance": "192.168.56.40:9100",
+          "job": "node",
+          "role": "monitoring",
+          "severity": "warning"
+        }
+      }
+    ]
+  ],
+  "groups": [
+    [
+      {
+        "alerts": [
+          {
+            "annotations": {
+              "description": "192.168.56.40:9100 utiliza mais de 80% da CPU há 2 minutos. Investigar processos e comparar com throughput e latência.",
+              "summary": "CPU elevada em monitoring"
+            },
+            "endsAt": "2026-11-29T16:45:59.362Z",
+            "fingerprint": "fea46cc81b7f339e",
+            "receivers": [
+              {
+                "name": "warning"
+              }
+            ],
+            "startsAt": "2026-11-29T16:41:59.362Z",
+            "status": {
+              "inhibitedBy": [],
+              "mutedBy": [],
+              "silencedBy": [],
+              "state": "active"
+            },
+            "updatedAt": "2026-11-29T16:41:59.368Z",
+            "generatorURL": "http://cogsi-ca6-monitoring:9090/graph?g0.expr=instance%3Anode_cpu_utilization%3Aratio+%3E+0.8&g0.tab=1",
+            "labels": {
+              "alertname": "HighCPUUsage",
+              "env": "dev",
+              "instance": "192.168.56.40:9100",
+              "job": "node",
+              "role": "monitoring",
+              "severity": "warning"
+            }
+          }
+        ],
+        "labels": {
+          "alertname": "HighCPUUsage",
+          "env": "dev",
+          "job": "node"
+        },
+        "receiver": {
+          "name": "warning"
+        }
+      }
+    ]
+  ],
+  "cpu": [
+    {
+      "metric": {
+        "__name__": "instance:node_cpu_utilization:ratio",
+        "env": "dev",
+        "instance": "192.168.56.10:9100",
+        "job": "node",
+        "role": "app"
+      },
+      "value": [
+        1795970537.507,
+        "0.01784127266263691"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "instance:node_cpu_utilization:ratio",
+        "env": "dev",
+        "instance": "192.168.56.40:9100",
+        "job": "node",
+        "role": "monitoring"
+      },
+      "value": [
+        1795970537.507,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "instance:node_cpu_utilization:ratio",
+        "env": "dev",
+        "instance": "192.168.56.30:9100",
+        "job": "node",
+        "role": "db"
+      },
+      "value": [
+        1795970537.507,
+        "0.039640920807038627"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "instance:node_cpu_utilization:ratio",
+        "env": "dev",
+        "instance": "192.168.56.20:9100",
+        "job": "node",
+        "role": "proxy"
+      },
+      "value": [
+        1795970537.507,
+        "0.03353407853507817"
+      ]
+    }
+  ],
+  "availability": [
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.10:9100",
+        "job": "node",
+        "role": "app",
+        "tier": "infrastructure"
+      },
+      "value": [
+        1795970539.521,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.40:9100",
+        "job": "node",
+        "role": "monitoring",
+        "tier": "monitoring"
+      },
+      "value": [
+        1795970539.521,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.30:9100",
+        "job": "node",
+        "role": "db",
+        "tier": "infrastructure"
+      },
+      "value": [
+        1795970539.521,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.20:9100",
+        "job": "node",
+        "role": "proxy",
+        "tier": "infrastructure"
+      },
+      "value": [
+        1795970539.521,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "192.168.56.10:8080",
+        "job": "bookstore",
+        "role": "app",
+        "tier": "application"
+      },
+      "value": [
+        1795970539.521,
+        "1"
+      ]
+    },
+    {
+      "metric": {
+        "__name__": "up",
+        "env": "dev",
+        "instance": "localhost:9090",
+        "job": "prometheus",
+        "role": "prometheus",
+        "tier": "monitoring"
+      },
+      "value": [
+        1795970539.521,
+        "1"
+      ]
+    }
+  ]
+}
