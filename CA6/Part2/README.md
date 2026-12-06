@@ -166,7 +166,7 @@ A [alternativa Zabbix](Alternative/README.md) compara monitorização, alertas e
 - [Encaminhamento Alertmanager](https://prometheus.io/docs/alerting/latest/configuration/)
 - [Provisioning Grafana](https://grafana.com/docs/grafana/latest/administration/provisioning/)
 
-A autoavaliação individual está preenchida no [README geral do CA6](../README.md): 50% para Luiz Afonso e 50% para João Paulo. A branch e a tag `ca6-part2` identificam a entrega validada no GitHub. O Pull Request para `main` fica pendente de abertura e revisão.
+A autoavaliação individual está preenchida no [README geral do CA6](../README.md): 50% para Luiz Afonso e 50% para João Paulo. A branch e a tag `ca6-part2` identificam a entrega validada no GitHub. A integração na `main` é acompanhada no [Pull Request #27](https://github.com/JP-142004/cogsi2627-1260168-1260204/pull/27).
 
 
 ## 10. Roteiro de apresentação
